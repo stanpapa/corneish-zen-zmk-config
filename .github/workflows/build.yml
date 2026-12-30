@@ -9,6 +9,7 @@ on:
       - config/custom/*.dtsi
       - config/custom/*.h
       - build.yaml
+      - boards/**
 
 jobs:
   build:
