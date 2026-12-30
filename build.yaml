@@ -19,5 +19,24 @@
 #
 ---
 include:
+  # Dongle (split central), nice!nano v2 compatible board
+  - board: nice_nano//zmk
+    shield: corneish_zen_dongle
+
+  # Both halves are peripherals of the dongle. The left half needs the
+  # central-only widgets swapped for the peripheral status widget.
   - board: corneish_zen_left//zmk
+    cmake-args: >-
+      -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
+      -DCONFIG_CUSTOM_WIDGET_OUTPUT_STATUS=n
+      -DCONFIG_CUSTOM_WIDGET_LAYER_STATUS=n
+      -DCONFIG_CUSTOM_WIDGET_PERIPHERAL_STATUS=y
   - board: corneish_zen_right//zmk
+
+  # Clears stored bonds; flash on all three devices before pairing
+  - board: nice_nano//zmk
+    shield: settings_reset
+  - board: corneish_zen_left//zmk
+    shield: settings_reset
+  - board: corneish_zen_right//zmk
+    shield: settings_reset
